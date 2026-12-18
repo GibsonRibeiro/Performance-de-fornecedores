@@ -5,10 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Performance de Compras — Linshalm</title>
   <link rel="stylesheet" href="style.css?v=20260924-risk-layout-v1" />
+  <link rel="stylesheet" href="portal.css?v=20261218" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex,nofollow" />
 </head>
-
 <body>
-  <header class="topbar">
+  <main id="login" class="access">
+    <section class="login-box" aria-labelledby="login-title">
+      <img class="access-logo" src="logo-linshalm.png" alt="Linshalm" />
+      <h1 id="login-title">Portal de Compras</h1>
+      <form id="login-form">
+        <label for="login-email">E-mail corporativo</label>
+        <input id="login-email" type="email" autocomplete="username" placeholder="seu.nome@linshalm.com.br" required />
+        <label for="login-password">Senha</label>
+        <div class="access-password">
+          <input id="login-password" type="password" autocomplete="current-password" required />
+          <button type="button" id="show-password" aria-controls="login-password" aria-pressed="false">Mostrar</button>
+        </div>
+        <button id="login-submit" type="submit" class="access-action" disabled>Entrar</button>
+        <p id="login-status" role="status" aria-live="polite">Verificando acesso…</p>
+      </form>
+      <noscript>Ative o JavaScript para entrar no portal.</noscript>
+    </section>
+  </main>
+  <header class="topbar" id="portal-bar" hidden>
     <div class="topbar-inner">
       <img src="logo-linshalm.png" alt="Linshalm" class="logo" />
 
@@ -22,16 +42,18 @@
           onclick="gerarRelatorioAtencao()"
           title="Gerar relatório de pedidos em atenção"
         >Pedidos em atenção</button>
+        <button type="button" id="portal-exit" class="nav-btn portal-exit">Sair</button>
       </nav>
     </div>
   </header>
 
-  <main id="app"></main>
+  <main id="app" hidden></main>
 
-  <footer class="signature">
+  <footer class="signature" id="portal-footer" hidden>
     Desenvolvido por Gibson C Ribeiro
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=20260924-leadtime-v1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
+    integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+  <script src="portal.js?v=20261218"></script>
 </body>
 </html>

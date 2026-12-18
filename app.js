@@ -27,21 +27,8 @@ const FILES = {
    SUPABASE
 ========================= */
 
-const SUPABASE_URL = "https://ylldnlmptfeonvrueoke.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BBHqYdMh-GcJ5CEtyy9EUw_3VcM78Ry";
-
-let supabaseClient = null;
-
-function getSupabaseClient(){
-  if(supabaseClient) return supabaseClient;
-
-  if(window.supabase && window.supabase.createClient){
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    return supabaseClient;
-  }
-
-  console.warn("Supabase não carregado. O painel tentará usar CSV local quando aplicável.");
-  return null;
+function getSupabaseClient() {
+  return window.PortalCompras.client;
 }
 
 /* =========================
@@ -453,14 +440,14 @@ function parseCSV(text){
 }
 
 async function loadCSV(path, required = true){
-  const response = await fetch(path);
-
-  if(!response.ok){
-    if(required) throw new Error(`Erro ao carregar ${path} - HTTP ${response.status}`);
+  const name = path.replace(/^\.\/data\//, "");
+  const {data, error} = await getSupabaseClient().storage.from("compras-privado").download(name);
+  if(error || !data){
+    if(required) throw new Error(`Não foi possível carregar ${name} no armazenamento privado.`);
     return [];
   }
 
-  const text = await response.text();
+  const text = await data.text();
   const rows = parseCSV(text);
 
   if(rows.length <= 1){
